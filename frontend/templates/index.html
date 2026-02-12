@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construction Planning System</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Construction Planning & Analysis System</h1>
+  <p>Smart Workforce • Cost • Timeline • Blueprint Planning</p>
+</header>
+
+<main>
+
+  <!-- PROJECT CONFIGURATION -->]
+  <section class="card">
+    <h2>Project Configuration</h2>
+
+    <form id="projectForm">
+      <label>
+        Project Area (sq.feets)
+        <input type="number" id="area" required>
+      </label>
+
+      <label>
+  Building Type
+  <input type="number" id="floors" min="1" value="2" required>
+  <small id="buildingDisplay"></small>
+</label>
+
+<script>
+  const floorInput = document.getElementById("floors");
+  const buildingDisplay = document.getElementById("buildingDisplay");
+
+  function updateBuildingType() {
+    const floors = parseInt(floorInput.value) || 0;
+    buildingDisplay.textContent = floors > 0 
+      ? `G+${floors} (${floors + 1} Floors)`
+      : "";
+  }
+
+  floorInput.addEventListener("input", updateBuildingType);
+
+  // Initialize on load
+  updateBuildingType();
+</script>
+
+
+      <label>
+        Target Timeline (Days – Optional)
+        <input type="number" id="timeline">
+      </label>
+
+      <button type="submit" renderIntensity(targetDays);
+>Generate Plan</button>
+    </form>
+  </section>
+
+  <!-- WORKFORCE -->
+  <section class="card">
+    <h2>Worker Requirements</h2>
+    <div class="results" id="workers"></div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="card">
+    <h2>Timeline Estimation</h2>
+    <p id="timelineResult">—</p>
+    <div class="timeline"></div>
+  </section>
+
+  <!-- COST BREAKDOWN -->
+  <section class="card">
+    <h2>Cost Breakdown</h2>
+    <div class="results" id="costs"></div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="card">
+    <h2>Material Requirements</h2>
+    <div class="results" id="materials"></div>
+    <button id="exportBtn">Export Project Report (PDF)</button>
+
+  </section>
+
+  <!-- BLUEPRINT -->
+  <section class="card">
+    <h2>Architectural Blueprint</h2>
+    <div class="blueprint" id="blueprintCanvas">
+      <p class="placeholder">Blueprint will be generated here</p>
+    </div>
+  </section>
+  <!-- WEEKLY CONSTRUCTION SCHEDULE -->
+<section class="card">
+  <h2>Weekly Construction Schedule</h2>
+  <div id="weeklySchedule" class="schedule-grid"></div>
+</section>
+
+<!-- COST ANALYSIS CHART -->
+<section class="card">
+  <h2>Cost Analysis</h2>
+  <canvas id="costChart" height="200"></canvas>
+</section>
+<section class="card">
+  <h2>Resource Intensity</h2>
+  <div class="intensity-bar">
+    <div id="intensityFill"></div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  © 2026 Construction Planning System
+</footer>
+
+<script src="../static/js/app.js"></script>
+<!-- Chart.js CDN (frontend only) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>   
